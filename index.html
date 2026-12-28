@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explore Pakistan - Home</title>
+    <style>
+        :root { color-scheme: light; --ink: #274047; --muted: #43575b; --teal: #167c79; --teal-dark: #11635f; --coral: #f28b70; --paper: #fffdf8; --wash: #f1f8f5; --line: #e2ece7; }
+        * { box-sizing: border-box; }
+        body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; padding: 0 1.25rem 1.25rem; background: linear-gradient(180deg, #eaf7f3 0, #fffaf0 340px, #fffdf8 100%); color: var(--ink); font: 16px/1.7 "Segoe UI", Tahoma, Arial, sans-serif; }
+        .site-nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; max-width: 1120px; margin: 0 auto 2rem; padding: .8rem 1rem; background: rgba(255,253,248,.94); border: 1px solid rgba(226,236,231,.9); border-top: 0; border-radius: 0 0 18px 18px; box-shadow: 0 8px 24px rgba(39,64,71,.08); backdrop-filter: blur(12px); }
+        .site-nav a { padding: .55rem 1rem; border-radius: 999px; color: var(--ink); font-weight: 650; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+        .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { color: #fff; background: var(--teal); outline: none; }
+        .site-nav a:hover { transform: translateY(-1px); }
+        main { flex: 1; width: 100%; }
+        .content-card { max-width: 1120px; margin: 1.5rem auto; padding: clamp(1.5rem, 4vw, 3rem); background: var(--paper); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 14px 40px rgba(39,64,71,.08); }
+        .hero-section { overflow: hidden; background: linear-gradient(120deg, #fffdf8 15%, #f0faf6 100%); }
+        .hero-copy { max-width: 730px; padding: 1rem 0 1.5rem; }
+        .hero-copy h1 { margin: 0; color: var(--teal-dark); font-size: clamp(2.5rem, 7vw, 4.7rem); line-height: 1.08; letter-spacing: -.055em; }
+        .hero-copy > p:last-child { max-width: 620px; color: var(--muted); font-size: 1.15rem; }
+        .eyebrow { margin: 0 0 .7rem; }
+        .eyebrow span { display: inline-block; padding: .25rem .75rem; color: var(--teal-dark); background: #e4f3ed; border-radius: 999px; font-size: .82rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+        h2, h3 { color: var(--ink); line-height: 1.25; }
+        h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.035em; }
+        h3 { margin: 0 0 .45rem; color: var(--teal-dark); }
+        p, li { color: var(--muted); }
+        .hero-image { margin: 1.5rem 0; }
+        .hero-image img { display: block; width: 100%; max-height: 480px; object-fit: cover; border-radius: 20px; box-shadow: 0 12px 30px rgba(39,64,71,.14); }
+        .destination-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .destination-card { padding: 1.2rem; background: var(--wash); border: 1px solid var(--line); border-radius: 16px; }
+        .destination-card p { margin-bottom: 0; }
+        ul { padding-left: 1.4rem; }
+        li { margin: .4rem 0; }
+        li::marker { color: var(--teal); }
+        .button { display: inline-block; margin: .5rem .45rem .2rem 0; padding: .85rem 1.4rem; color: #fff; background: var(--teal); border: 0; border-radius: 999px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
+        .button:hover, .button:focus-visible { color: #fff; background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(22,124,121,.2); }
+        a { color: var(--teal-dark); font-weight: 650; }
+        a:hover { color: #c7614c; }
+        .site-footer { width: 100%; max-width: 1120px; margin: 1.5rem auto 0; padding: 1.1rem 1.4rem; text-align: center; background: rgba(255,253,248,.9); border: 1px solid var(--line); border-radius: 18px; }
+        .site-footer p { margin: 0; font-size: .92rem; }
+        @media (max-width: 720px) { body { padding: 0 .75rem 1rem; } .site-nav { margin-bottom: 1.25rem; padding: .65rem .5rem; } .site-nav a { padding: .45rem .7rem; font-size: .92rem; } .content-card { padding: 1.4rem; border-radius: 18px; } .destination-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="packages.html">Tour Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+</header>
+<main class="home-page" id="main-content">
+    <section class="content-card hero-section" id="welcome">
+        <header class="hero-copy">
+            <p class="eyebrow"><span>Discover Pakistan</span></p>
+            <h1>✈️ Explore Pakistan</h1>
+            <p>Duniya ki sab se khubsurat jagaon mein ek yaqini aur yaadgar musafir ka safar.</p>
+        </header>
+        <h2>Welcome To Explore Pakistan</h2>
+        <p>Explore Pakistan afrad, gharaanon aur dostoun ke liye aala maqool tour packages faraham karta hai. Hum aap ko <b>Hunza, Skardu, Murree, Swat aur Kashmir</b> ki sair karwate hain. Har safar ko khoobsurat khayalon ke sath tayar kiya gaya hai taake aap behtareen jagahon, local culture aur pur-sukoon fitrat ka maza le saken.</p>
+        <div class="hero-image">
+            <img src="Explore Pakistan_ Hunza Valley Escape.png" alt="Hunza Valley mountain landscape" width="700">
+        </div>
+        <a class="button" href="packages.html">View Packages</a>
+    </section>
+    <section class="content-card" id="popular-destinations">
+        <h2>Popular Destinations</h2>
+        <div class="destination-grid">
+            <article class="destination-card" id="hunza">
+                <h3>Hunza Valley</h3>
+                <p>Karimabad ke purane bastiyon, Attabad Lake aur barfani paharon ke nazaron ka lutf uthayen.</p>
+            </article>
+            <article class="destination-card" id="skardu">
+                <h3>Skardu</h3>
+                <p>Bali, sahil aur deegar safrati maqamat ke saath Baltistan ki azim fitrat ko dekhen.</p>
+            </article>
+            <article class="destination-card" id="murree">
+                <h3>Murree and Nathia Gali</h3>
+                <p>Haryali, shagar aur sardi mausam ka lutf uthate hue ek chota aur aasaan weekend tour karen.</p>
+            </article>
+        </div>
+    </section>
+    <section class="content-card" id="why-travel-with-us">
+        <h2>Why Travel With Us?</h2>
+        <ul>
+            <li>Experienced local guides and carefully planned itineraries</li>
+            <li>Comfortable hotel stays and reliable transport</li>
+            <li>Family-friendly packages with flexible options</li>
+            <li>Clear package prices and helpful travel support</li>
+        </ul>
+    </section>
+    <section class="content-card" id="start-your-adventure">
+        <h2>Start Your Adventure</h2>
+        <p>Apni pasand ka destination chunen, gharayelon ya dostoun ke saath tour plan karen aur hamari booking page par apni malumat submit karen.</p>
+        <a class="button" href="booking.html">Book A Tour</a>
+    </section>
+</main>
+<footer class="site-footer" id="site-footer">
+    <p><span>&copy; 2026 Explore Pakistan</span> <span>· Discover Pakistan, beautifully.</span></p>
+</footer>
+</body>
+</html>

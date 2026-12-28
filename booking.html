@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Booking</title>
+    <style>
+        :root { color-scheme: light; --ink: #274047; --muted: #43575b; --teal: #167c79; --teal-dark: #11635f; --paper: #fffdf8; --wash: #f1f8f5; --line: #e2ece7; }
+        * { box-sizing: border-box; }
+        body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; padding: 0 1.25rem 1.25rem; background: linear-gradient(180deg, #eaf7f3 0, #fffaf0 340px, #fffdf8 100%); color: var(--ink); font: 16px/1.7 "Segoe UI", Tahoma, Arial, sans-serif; }
+        .site-nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; max-width: 1120px; margin: 0 auto 2rem; padding: .8rem 1rem; background: rgba(255,253,248,.94); border: 1px solid rgba(226,236,231,.9); border-top: 0; border-radius: 0 0 18px 18px; box-shadow: 0 8px 24px rgba(39,64,71,.08); backdrop-filter: blur(12px); }
+        .site-nav a { padding: .55rem 1rem; border-radius: 999px; color: var(--ink); font-weight: 650; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+        .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { color: #fff; background: var(--teal); outline: none; }
+        .site-nav a:hover { transform: translateY(-1px); }
+        main { flex: 1; width: 100%; max-width: 900px; margin: 0 auto; }
+        .page-intro { margin-bottom: 1.5rem; }
+        .eyebrow { margin: 0 0 .5rem; }
+        .eyebrow span { display: inline-block; padding: .25rem .75rem; color: var(--teal-dark); background: #e4f3ed; border-radius: 999px; font-size: .82rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+        h1, h2, legend { color: var(--ink); line-height: 1.25; }
+        h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.04em; }
+        h2 { margin: 0 0 .8rem; font-size: 1.35rem; }
+        p, li { color: var(--muted); }
+        .booking-form, .content-card { margin: 1.5rem auto; padding: clamp(1.4rem, 4vw, 2.5rem); background: var(--paper); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 14px 40px rgba(39,64,71,.08); }
+        .booking-form fieldset { margin: 0 0 1.5rem; padding: 0; border: 0; }
+        .booking-form legend { margin-bottom: .8rem; color: var(--teal-dark); font-size: 1.3rem; font-weight: 750; }
+        .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+        .form-field label, .radio-group legend { display: block; margin: 0 0 .25rem; color: var(--ink); font-weight: 650; }
+        .form-field--full { grid-column: 1 / -1; }
+        input:not([type="radio"]):not([type="submit"]):not([type="reset"]), select, textarea { display: block; width: 100%; max-width: 100%; padding: .8rem .9rem; color: var(--ink); background: #fff; border: 1px solid #d5e3dd; border-radius: 11px; font: inherit; transition: border-color .2s ease, box-shadow .2s ease; }
+        input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(22,124,121,.13); outline: none; }
+        input::placeholder, textarea::placeholder { color: #53676a; opacity: 1; }
+        input[type="radio"] { accent-color: var(--teal); }
+        textarea { resize: vertical; }
+        .radio-group { margin: .25rem 0 1.2rem; padding: 0; border: 0; }
+        .radio-options { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+        .radio-options label { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); }
+        .form-note { padding: .85rem 1rem; background: var(--wash); border-radius: 12px; }
+        .form-note strong { color: var(--ink); }
+        .form-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+        input[type="submit"], input[type="reset"], .button { display: inline-block; margin: .2rem .4rem .1rem 0; padding: .85rem 1.4rem; color: #fff; background: var(--teal); border: 0; border-radius: 999px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+        input[type="reset"] { color: var(--teal-dark); background: #e8f4ef; }
+        input[type="submit"]:hover, .button:hover { color: #fff; background: var(--teal-dark); transform: translateY(-2px); }
+        input[type="reset"]:hover { background: #d7ebe3; }
+        .content-card h2 { margin-top: 0; }
+        ol { padding-left: 1.4rem; }
+        li { margin: .45rem 0; }
+        li::marker { color: var(--teal); }
+        a:not(.button) { color: var(--teal-dark); font-weight: 650; }
+        a:not(.button):hover { color: #c7614c; }
+        .site-footer { width: 100%; max-width: 1120px; margin: 1.5rem auto 0; padding: 1.1rem 1.4rem; text-align: center; background: rgba(255,253,248,.9); border: 1px solid var(--line); border-radius: 18px; }
+        .site-footer p { margin: 0; font-size: .92rem; }
+        @media (max-width: 620px) { body { padding: 0 .75rem 1rem; } .site-nav { margin-bottom: 1.25rem; padding: .65rem .5rem; } .site-nav a { padding: .45rem .7rem; font-size: .92rem; } .booking-form, .content-card { padding: 1.25rem; border-radius: 18px; } .field-grid { grid-template-columns: 1fr; } .form-field--full { grid-column: auto; } }
+    </style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="packages.html">Tour Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="booking.html" aria-current="page">Booking</a>
+    </nav>
+</header>
+<main class="booking-page" id="main-content">
+    <section class="page-intro" id="booking-intro">
+        <p class="eyebrow"><span>Let's plan your trip</span></p>
+        <h1>Book Your Tour</h1>
+        <p>Apni preferred destination aur travel details submit karen. Hamari team availability confirm karke aap ko package, hotel aur transport ki malumat faraham karegi.</p>
+    </section>
+    <form class="booking-form" id="booking-form">
+        <fieldset>
+            <legend>Contact Information</legend>
+            <div class="field-grid" id="contact-fields">
+                <div class="form-field">
+                    <label for="full-name">Full Name:</label>
+                    <input id="full-name" name="fullName" type="text" placeholder="Apna naam likhen" autocomplete="name" required>
+                </div>
+                <div class="form-field">
+                    <label for="phone">Phone:</label>
+                    <input id="phone" name="phone" type="tel" placeholder="03xx-xxxxxxx" autocomplete="tel" required>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email:</label>
+                    <input id="email" name="email" type="email" placeholder="Email likhen" autocomplete="email" required>
+                </div>
+                <div class="form-field">
+                    <label for="emergency-contact">Emergency Contact:</label>
+                    <input id="emergency-contact" name="emergencyContact" type="tel" placeholder="Emergency phone number">
+                </div>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>Trip Details</legend>
+            <div class="field-grid" id="trip-fields">
+                <div class="form-field">
+                    <label for="destination">Select Destination:</label>
+                    <select id="destination" name="destination">
+                        <option>Hunza Valley</option><option>Skardu</option><option>Murree</option><option>Swat</option><option>Kashmir</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="package-type">Package Type:</label>
+                    <select id="package-type" name="packageType">
+                        <option>Standard Package</option><option>Family Package</option><option>Couple Package</option><option>Custom Group Package</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="travel-date">Travel Date:</label>
+                    <input id="travel-date" name="travelDate" type="date">
+                </div>
+                <div class="form-field">
+                    <label for="trip-duration">Trip Duration:</label>
+                    <select id="trip-duration" name="tripDuration">
+                        <option>3 Days</option><option>4 Days</option><option>5 Days</option><option>7 Days</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="travelers">Number of Travelers:</label>
+                    <input id="travelers" name="travelers" type="number" min="1" placeholder="e.g. 4" required>
+                </div>
+                <div class="form-field">
+                    <label for="rooms">Number of Rooms:</label>
+                    <input id="rooms" name="rooms" type="number" min="1" placeholder="e.g. 2">
+                </div>
+                <div class="form-field">
+                    <label for="hotel-preference">Hotel Preference:</label>
+                    <select id="hotel-preference" name="hotelPreference">
+                        <option>Standard Hotel</option><option>Comfort Hotel</option><option>Guest House</option>
+                    </select>
+                </div>
+                <fieldset class="radio-group form-field">
+                    <legend>Gender:</legend>
+                    <div class="radio-options">
+                        <label><input type="radio" name="gender" value="male"> Male</label>
+                        <label><input type="radio" name="gender" value="female"> Female</label>
+                        <label><input type="radio" name="gender" value="other"> Prefer not to say</label>
+                    </div>
+                </fieldset>
+                <div class="form-field form-field--full">
+                    <label for="special-requests">Special Requests:</label>
+                    <textarea id="special-requests" name="specialRequests" rows="4" placeholder="Diet, accessibility, pickup location or other requirements"></textarea>
+                </div>
+                <div class="form-field form-field--full">
+                    <label for="additional-message">Additional Message:</label>
+                    <textarea id="additional-message" name="additionalMessage" rows="3" placeholder="Any questions or information for our booking team"></textarea>
+                </div>
+            </div>
+        </fieldset>
+        <p class="form-note"><strong>Before submitting:</strong> Please confirm that your travel dates and number of travelers are correct. Final prices depend on hotel availability, season and transport conditions.</p>
+        <div class="form-actions">
+            <input type="submit" value="Book Now">
+            <input type="reset" value="Clear">
+        </div>
+    </form>
+    <section class="content-card" id="after-booking">
+        <h2>What Happens After Booking?</h2>
+        <ol>
+            <li>Our team checks destination and hotel availability.</li>
+            <li>A package summary and final estimated cost is prepared.</li>
+            <li>The booking team confirms payment and departure instructions.</li>
+            <li>You receive your itinerary and meeting point details before travel.</li>
+        </ol>
+    </section>
+    <section class="content-card" id="package-details">
+        <h2>Need Package Details First?</h2>
+        <p>Compare destinations, facilities and prices on our <a href="packages.html">tour packages</a> page before submitting this form.</p>
+    </section>
+</main>
+<footer class="site-footer" id="site-footer">
+    <p><span>&copy; 2026 Explore Pakistan</span> <span>· Discover Pakistan, beautifully.</span></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gallery</title>
+    <style>
+        :root { color-scheme: light; --ink: #274047; --muted: #43575b; --teal: #167c79; --teal-dark: #11635f; --paper: #fffdf8; --wash: #f1f8f5; --line: #e2ece7; }
+        * { box-sizing: border-box; }
+        body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; padding: 0 1.25rem 1.25rem; background: linear-gradient(180deg, #eaf7f3 0, #fffaf0 340px, #fffdf8 100%); color: var(--ink); font: 16px/1.7 "Segoe UI", Tahoma, Arial, sans-serif; }
+        .site-nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; max-width: 1120px; margin: 0 auto 2rem; padding: .8rem 1rem; background: rgba(255,253,248,.94); border: 1px solid rgba(226,236,231,.9); border-top: 0; border-radius: 0 0 18px 18px; box-shadow: 0 8px 24px rgba(39,64,71,.08); backdrop-filter: blur(12px); }
+        .site-nav a { padding: .55rem 1rem; border-radius: 999px; color: var(--ink); font-weight: 650; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+        .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { color: #fff; background: var(--teal); outline: none; }
+        .site-nav a:hover { transform: translateY(-1px); }
+        main { flex: 1; width: 100%; }
+        .page-intro, .content-card, .gallery-grid { max-width: 1120px; margin-right: auto; margin-left: auto; }
+        .page-intro { margin-bottom: 1.5rem; }
+        .eyebrow { margin: 0 0 .5rem; }
+        .eyebrow span { display: inline-block; padding: .25rem .75rem; color: var(--teal-dark); background: #e4f3ed; border-radius: 999px; font-size: .82rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+        h1, h2, h3 { color: var(--ink); line-height: 1.25; }
+        h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.04em; }
+        h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 3vw, 2.25rem); }
+        h3 { margin-top: 0; font-size: 1.5rem; }
+        p, li { color: var(--muted); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+        .gallery-card { min-width: 0; margin: 0; padding: .65rem; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 28px rgba(39,64,71,.09); transition: transform .2s ease, box-shadow .2s ease; }
+        .gallery-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(39,64,71,.14); }
+        .gallery-card img { display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 12px; }
+        figcaption { padding: .75rem .45rem .35rem; color: var(--muted); font-size: .94rem; }
+        .content-card { margin-top: 1.5rem; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--paper); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 14px 40px rgba(39,64,71,.08); }
+        li { margin: .4rem 0; }
+        li::marker { color: var(--teal); }
+        a { color: var(--teal-dark); font-weight: 650; }
+        a:hover { color: #c7614c; }
+        .site-footer { width: 100%; max-width: 1120px; margin: 1.5rem auto 0; padding: 1.1rem 1.4rem; text-align: center; background: rgba(255,253,248,.9); border: 1px solid var(--line); border-radius: 18px; }
+        .site-footer p { margin: 0; font-size: .92rem; }
+        @media (max-width: 760px) { body { padding: 0 .75rem 1rem; } .site-nav { margin-bottom: 1.25rem; padding: .65rem .5rem; } .site-nav a { padding: .45rem .7rem; font-size: .92rem; } .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; } .content-card { padding: 1.4rem; border-radius: 18px; } }
+        @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; } .gallery-card img { height: 230px; } }
+    </style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="packages.html">Tour Packages</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+</header>
+<main class="gallery-page" id="main-content">
+    <section class="page-intro" id="gallery-intro">
+        <p class="eyebrow"><span>Postcards from Pakistan</span></p>
+        <h1>Beautiful Places Gallery</h1>
+        <p>Pakistan ki wadiyon, paharon aur lakes ki ek nazar dekhen. Har photograph hamare tamam tours par milne wale natural views aur memorable travel experiences ki rehnumai karti hai.</p>
+    </section>
+    <div class="gallery-grid" id="gallery-grid">
+        <figure class="gallery-card" id="gallery-mountains">
+            <img src="images (1).jpg" alt="Mountain landscape in Pakistan" width="300" loading="lazy">
+            <figcaption>Majestic northern mountain scenery.</figcaption>
+        </figure>
+        <figure class="gallery-card" id="gallery-valley">
+            <img src="images (2).jpg" alt="Green valley view" width="300" loading="lazy">
+            <figcaption>A peaceful green valley and open sky.</figcaption>
+        </figure>
+        <figure class="gallery-card" id="gallery-lake">
+            <img src="images (6).jpg" alt="Lake surrounded by mountains" width="300" loading="lazy">
+            <figcaption>A clear lake surrounded by high mountains.</figcaption>
+        </figure>
+        <figure class="gallery-card" id="gallery-hunza">
+            <img src="images (4).jpg" alt="Hunza Valley view" width="300" loading="lazy">
+            <figcaption>Hunza Valley: terraced landscape and mountain peaks.</figcaption>
+        </figure>
+        <figure class="gallery-card" id="gallery-travel">
+            <img src="images (5).jpg" alt="Travel destination in Pakistan" width="300" loading="lazy">
+            <figcaption>Natural beauty experienced during an Explore Pakistan tour.</figcaption>
+        </figure>
+        <figure class="gallery-card" id="gallery-scenic-stop">
+            <img src="images.jpg" alt="Scenic view of a Pakistani destination" width="300" loading="lazy">
+            <figcaption>A scenic stop featured in our popular itineraries.</figcaption>
+        </figure>
+    </div>
+    <section class="content-card" id="explore-destinations">
+        <h2>Explore by Destination</h2>
+        <ul>
+            <li><b>Hunza:</b> valleys, forts and turquoise lakes</li>
+            <li><b>Skardu:</b> lakes, deserts and dramatic rock formations</li>
+            <li><b>Murree:</b> pine forests and family viewpoints</li>
+            <li><b>Swat:</b> rivers, green meadows and mountain roads</li>
+            <li><b>Kashmir:</b> waterfalls, forests and riverside villages</li>
+        </ul>
+        <p>Visit our <a href="packages.html">tour packages</a> page to plan a trip to these beautiful destinations.</p>
+    </section>
+</main>
+<footer class="site-footer" id="site-footer">
+    <p><span>&copy; 2026 Explore Pakistan</span> <span>· Discover Pakistan, beautifully.</span></p>
+</footer>
+</body>
+</html>

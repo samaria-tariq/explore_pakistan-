@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tour Packages</title>
+    <style>
+        :root { color-scheme: light; --ink: #274047; --muted: #43575b; --teal: #167c79; --teal-dark: #11635f; --paper: #fffdf8; --wash: #f1f8f5; --line: #e2ece7; }
+        * { box-sizing: border-box; }
+        body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; padding: 0 1.25rem 1.25rem; background: linear-gradient(180deg, #eaf7f3 0, #fffaf0 340px, #fffdf8 100%); color: var(--ink); font: 16px/1.7 "Segoe UI", Tahoma, Arial, sans-serif; }
+        .site-nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; max-width: 1120px; margin: 0 auto 2rem; padding: .8rem 1rem; background: rgba(255,253,248,.94); border: 1px solid rgba(226,236,231,.9); border-top: 0; border-radius: 0 0 18px 18px; box-shadow: 0 8px 24px rgba(39,64,71,.08); backdrop-filter: blur(12px); }
+        .site-nav a { padding: .55rem 1rem; border-radius: 999px; color: var(--ink); font-weight: 650; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+        .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { color: #fff; background: var(--teal); outline: none; }
+        .site-nav a:hover { transform: translateY(-1px); }
+        main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; }
+        .page-intro { margin: 0 auto 1.5rem; }
+        .eyebrow { margin: 0 0 .5rem; }
+        .eyebrow span { display: inline-block; padding: .25rem .75rem; color: var(--teal-dark); background: #e4f3ed; border-radius: 999px; font-size: .82rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+        h1, h2, h3 { color: var(--ink); line-height: 1.25; }
+        h1 { margin: 0 0 .6rem; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.04em; }
+        h2 { margin: 0 0 1rem; font-size: clamp(1.7rem, 3vw, 2.25rem); }
+        h3 { margin: 0 0 .4rem; color: var(--teal-dark); }
+        p, li { color: var(--muted); }
+        .content-card { margin: 1.5rem auto; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--paper); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 14px 40px rgba(39,64,71,.08); }
+        .table-wrap { overflow-x: auto; margin: 1.5rem auto; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 12px 34px rgba(39,64,71,.08); }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        th, td { padding: .9rem 1rem; border-bottom: 1px solid var(--line); text-align: left; }
+        th { color: #fff; background: var(--teal); font-weight: 700; }
+        tr:last-child td { border-bottom: 0; }
+        tbody tr:nth-child(even) { background: var(--wash); }
+        td { color: var(--muted); }
+        .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .package-card { padding: 1.15rem; background: var(--wash); border: 1px solid var(--line); border-radius: 16px; }
+        .package-card p { margin-bottom: 0; }
+        ul { padding-left: 1.4rem; }
+        li { margin: .4rem 0; }
+        li::marker { color: var(--teal); }
+        .button { display: inline-block; margin-top: .5rem; padding: .85rem 1.4rem; color: #fff; background: var(--teal); border-radius: 999px; font-weight: 700; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+        .button:hover, .button:focus-visible { color: #fff; background: var(--teal-dark); transform: translateY(-2px); }
+        a { color: var(--teal-dark); font-weight: 650; }
+        a:hover { color: #c7614c; }
+        .site-footer { width: 100%; max-width: 1120px; margin: 1.5rem auto 0; padding: 1.1rem 1.4rem; text-align: center; background: rgba(255,253,248,.9); border: 1px solid var(--line); border-radius: 18px; }
+        .site-footer p { margin: 0; font-size: .92rem; }
+        @media (max-width: 720px) { body { padding: 0 .75rem 1rem; } .site-nav { margin-bottom: 1.25rem; padding: .65rem .5rem; } .site-nav a { padding: .45rem .7rem; font-size: .92rem; } .content-card { padding: 1.4rem; border-radius: 18px; } .package-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="packages.html" aria-current="page">Tour Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+</header>
+<main class="packages-page" id="main-content">
+    <section class="page-intro" id="packages-intro">
+        <p class="eyebrow"><span>Find your next escape</span></p>
+        <h1>Our Tour Packages</h1>
+        <p>Hamare tour packages alag-alag budget, time aur travel preferences ke liye tayyar kiye gaye hain. Har destination mein transport, accommodation aur guided activities ki selected services shamil hain.</p>
+    </section>
+    <section class="table-wrap" id="package-prices" aria-label="Tour package prices">
+        <table>
+            <thead>
+                <tr><th scope="col">Destination</th><th scope="col">Days</th><th scope="col">Price</th><th scope="col">Facilities</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Hunza Valley</td><td>5 Days</td><td>35,000 Rs</td><td>Hotel, breakfast, dinner, transport and guide</td></tr>
+                <tr><td>Skardu</td><td>7 Days</td><td>50,000 Rs</td><td>Hotel, meals, transport and local jeep tour</td></tr>
+                <tr><td>Murree + Nathia Gali</td><td>3 Days</td><td>15,000 Rs</td><td>Hotel, sightseeing transport and guide</td></tr>
+                <tr><td>Swat Valley</td><td>4 Days</td><td>25,000 Rs</td><td>Hotel, meals, local transport and sightseeing</td></tr>
+                <tr><td>Kashmir</td><td>5 Days</td><td>30,000 Rs</td><td>Hotel, meals, transport and local guide</td></tr>
+            </tbody>
+        </table>
+    </section>
+    <section class="content-card" id="package-highlights">
+        <h2>Package Highlights</h2>
+        <div class="package-grid">
+            <article class="package-card" id="hunza-package">
+                <h3>Hunza Valley Escape - 5 Days</h3>
+                <p>Karimabad, Altit Fort, Attabad Lake, Passu and Eagle's Nest jaise maqamat cover kiye jatay hain. Ye package couples aur photography lovers ke liye suitable hai.</p>
+            </article>
+            <article class="package-card" id="skardu-package">
+                <h3>Skardu and Deosai Adventure - 7 Days</h3>
+                <p>Skardu, Shangrila Resort, Upper Kachura Lake, Shigar Valley aur seasonal Deosai plains ka guided tour shamil hai.</p>
+            </article>
+            <article class="package-card" id="murree-package">
+                <h3>Murree and Nathia Gali Weekend - 3 Days</h3>
+                <p>Ye short family package Mall Road, Nathia Gali, Ayubia aur nearby viewpoints ke liye an ideal aur comfortable choice hai.</p>
+            </article>
+            <article class="package-card" id="swat-package">
+                <h3>Swat Valley Explorer - 4 Days</h3>
+                <p>Mingora, Malam Jabba, Kalam aur Fizagat jaise attractions ko explore karne ke liye designed kiya gaya hai.</p>
+            </article>
+            <article class="package-card" id="kashmir-package">
+                <h3>Kashmir Scenic Tour - 5 Days</h3>
+                <p>Neelum Valley, Keran, Sharda and Arang Kel jaise khoobsurat maqamat ke visits aur comfortable stay shamil hain.</p>
+            </article>
+        </div>
+    </section>
+    <section class="content-card" id="booking-information">
+        <h2>Booking Information</h2>
+        <p>Booking se pehle total members, travel date aur room preference confirm karna zaroori hai. Final package availability aur seasonal charges ko booking team ki taraf se verify kiya jayega.</p>
+        <ul>
+            <li>Children and family pricing can be discussed during booking</li>
+            <li>Advance confirmation may be required for hotels and jeeps</li>
+            <li>Weather or road conditions can affect the final itinerary</li>
+            <li>Carry valid identification and suitable travel clothing</li>
+        </ul>
+        <a class="button" href="booking.html">Reserve Your Package</a>
+    </section>
+</main>
+<footer class="site-footer" id="site-footer">
+    <p><span>&copy; 2026 Explore Pakistan</span> <span>· Discover Pakistan, beautifully.</span></p>
+</footer>
+</body>
+</html>

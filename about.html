@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us</title>
+    <style>
+        :root { color-scheme: light; --ink: #274047; --muted: #43575b; --teal: #167c79; --teal-dark: #11635f; --coral: #f28b70; --paper: #fffdf8; --wash: #f1f8f5; --line: #e2ece7; }
+        * { box-sizing: border-box; }
+        body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; padding: 0 1.25rem 1.25rem; background: linear-gradient(180deg, #eaf7f3 0, #fffaf0 340px, #fffdf8 100%); color: var(--ink); font: 16px/1.7 "Segoe UI", Tahoma, Arial, sans-serif; }
+        .site-nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; max-width: 1120px; margin: 0 auto 2rem; padding: .8rem 1rem; background: rgba(255,253,248,.94); border: 1px solid rgba(226,236,231,.9); border-top: 0; border-radius: 0 0 18px 18px; box-shadow: 0 8px 24px rgba(39,64,71,.08); backdrop-filter: blur(12px); }
+        .site-nav a { padding: .55rem 1rem; border-radius: 999px; color: var(--ink); font-weight: 650; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+        .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { color: #fff; background: var(--teal); outline: none; }
+        .site-nav a:hover { transform: translateY(-1px); }
+        main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; }
+        .page-intro { max-width: 1000px; margin: 0 auto 1.25rem; padding: clamp(1.5rem, 4vw, 2.5rem); background: linear-gradient(120deg, #fffdf8 15%, #f0faf6 100%); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 14px 40px rgba(39,64,71,.08); }
+        .eyebrow { margin: 0 0 .5rem; }
+        .eyebrow span { display: inline-block; padding: .25rem .75rem; color: var(--teal-dark); background: #e4f3ed; border-radius: 999px; font-size: .82rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+        h1, h2 { color: var(--ink); line-height: 1.2; }
+        h1 { margin: 0 0 1rem; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.04em; }
+        h2 { margin: 0 0 .65rem; font-size: 1.35rem; }
+        .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 1000px; margin: 0 auto; }
+        .about-block { padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 10px 30px rgba(39,64,71,.07); }
+        .about-block h2::after { display: block; width: 42px; height: 3px; margin-top: .55rem; background: var(--coral); border-radius: 4px; content: ""; }
+        .about-block p, .about-block li, dd { color: var(--muted); }
+        .about-block--wide { grid-column: 1 / -1; }
+        mark { padding: .08rem .35rem; color: #72521a; background: #fff0c8; border-radius: 5px; }
+        ul, ol { padding-left: 1.4rem; }
+        li { margin: .4rem 0; padding-left: .2rem; }
+        li::marker { color: var(--teal); }
+        dl { display: grid; grid-template-columns: minmax(100px, .28fr) 1fr; gap: .7rem 1rem; }
+        dt { color: var(--teal-dark); font-weight: 750; }
+        dd { margin: 0; }
+        a { color: var(--teal-dark); font-weight: 650; }
+        a:hover { color: #c7614c; }
+        .site-footer { width: 100%; max-width: 1120px; margin: 1.5rem auto 0; padding: 1.1rem 1.4rem; text-align: center; background: rgba(255,253,248,.9); border: 1px solid var(--line); border-radius: 18px; }
+        .site-footer p { margin: 0; color: var(--muted); font-size: .92rem; }
+        @media (max-width: 720px) { body { padding: 0 .75rem 1rem; } .site-nav { margin-bottom: 1.25rem; padding: .65rem .5rem; } .site-nav a { padding: .45rem .7rem; font-size: .92rem; } .page-intro, .about-block { padding: 1.25rem; border-radius: 18px; } .about-grid { grid-template-columns: 1fr; } .about-block--wide { grid-column: auto; } dl { grid-template-columns: 1fr; gap: .15rem; } dd { margin-bottom: .7rem; } }
+    </style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="packages.html">Tour Packages</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html" aria-current="page">About Us</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+</header>
+<main class="about-page" id="main-content">
+    <section class="page-intro" id="about-intro">
+        <p class="eyebrow"><span>Get to know us</span></p>
+        <h1>About Us</h1>
+        <p><b>Explore Pakistan</b> 2018 se kaam kar raha hai. Hamara maqsad Pakistan ki <mark>khubsurti</mark> dunya ko dikhana aur har musafir ko mehfooz, sukoon ke saath aur yaadgaar safar faraham karna hai.</p>
+        <p>Hum Pakistani culture, qadeem tareekh, barfani paharon, wadiyon aur sahilayaan ki khoj mein musafiron ki madad karte hain. Har package ka design practical travel timings, comfortable stays aur local guidance ko zyada azmat deta hai.</p>
+    </section>
+    <div class="about-grid">
+        <section class="about-block" id="our-mission">
+            <h2>Our Mission</h2>
+            <p>Hamari mission Pakistan ke andar responsible tourism ko farogh dena hai taake musafir local communities ka ehtram karen aur har maqam ki natural beauty ko mehfooz rakhen.</p>
+        </section>
+        <section class="about-block" id="our-vision">
+            <h2>Our Vision</h2>
+            <p>Hum Pakistan ko ek trusted tourism destination banana chahte hain jahan har family, student aur professional asaani se planning aur booking kar sake.</p>
+        </section>
+        <section class="about-block" id="our-services">
+            <h2>Hum Kya Dete Hain?</h2>
+            <ul>
+                <li>Safe and planned travel</li>
+                <li>Clean and comfortable hotel arrangements</li>
+                <li>Experienced local and professional guides</li>
+                <li>Reasonable price packages</li>
+                <li>Clear itinerary and daily travel information</li>
+                <li>Responsive support before and during the tour</li>
+            </ul>
+        </section>
+        <section class="about-block" id="our-values">
+            <h2>Our Values</h2>
+            <dl>
+                <dt>Safety</dt>
+                <dd>Traveler safety hamari har booking aur har itinerary mein sab se pehli ahmiyat rakhti hai.</dd>
+                <dt>Honesty</dt>
+                <dd>Hum facilities, timings aur package charges ke baare mein wazeh malumat dete hain.</dd>
+                <dt>Respect</dt>
+                <dd>Hum local culture, traditions aur natural environment ka ehtram karne ki hidayat dete hain.</dd>
+            </dl>
+        </section>
+        <section class="about-block" id="our-team">
+            <h2>Hamari Team</h2>
+            <ol>
+                <li>Owner - Samaria Tariq</li>
+                <li>Tour Operations Manager - Sana Malik</li>
+                <li>Northern Areas Guide - Ali Khan</li>
+                <li>Skardu and Baltistan Guide - Hassan Ahmed</li>
+                <li>Driver - Ahmed</li>
+                <li>Customer Support - Hira Noor</li>
+            </ol>
+        </section>
+        <section class="about-block" id="contact-support">
+            <h2>Contact and Booking Support</h2>
+            <p>For package questions, travel advice or group bookings, visit our <a href="booking.html">booking page</a> or select the package that matches your preferred destination and number of travel days.</p>
+        </section>
+    </div>
+</main>
+<footer class="site-footer" id="site-footer">
+    <p><span>&copy; 2026 Explore Pakistan</span> <span>· Discover Pakistan, beautifully.</span></p>
+</footer>
+</body>
+</html>
